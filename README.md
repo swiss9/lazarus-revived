@@ -36,16 +36,15 @@ Everything stays in your browser profile. There is no account, cloud sync, analy
 
 ### Install on Android browsers
 
-> **Placeholder — needs maintainer input.** The tested Android browser workflow is not recorded in this repository yet. Fill in the steps below from that test; do not publish guesses.
+Tested on **Quetta Browser** and **Titanium Browser**. Both install the Chromium build from a ZIP of `dist/chromium`. Other Android browsers may work if they support Chromium extensions; browsers without extension support cannot load it.
 
-Lazarus is not listed in any Chromium extension store, so Android installation uses the Chromium build from source. Only Android browsers that support extensions can load it.
+1. On a computer, run `npm run build:chromium` and ZIP the `dist/chromium` folder. The script does not create a ZIP itself.
+2. Copy the ZIP to the Android device.
+3. Open the browser's extensions page and enable **Developer mode**.
+4. Import or unpack the ZIP there.
+5. Enable Lazarus, then open it from the browser's extensions menu or toolbar.
 
-1. **Tested browser:** _to be confirmed_
-2. **Get the build:** run `npm run build:chromium` and use the `dist/chromium` folder (see [Development](#development)) — _how to transfer or package it for Android: to be confirmed_
-3. **Install or import it:** _to be confirmed_
-4. **Enable the extension:** _to be confirmed_
-5. **Open Lazarus:** _to be confirmed_ — the **Palette** button in the popup footer replaces the keyboard shortcut on Android
-6. **Known limitations:** _to be confirmed_ — `contextMenus` and `commands` are not available on every Android browser
+Not every Android browser supports extensions, and some extension APIs may be missing. Lazarus guards `contextMenus` and `commands`, and the **Palette** button in the popup footer replaces the keyboard shortcut on Android.
 
 ## Features
 
@@ -68,7 +67,7 @@ Lazarus is not listed in any Chromium extension store, so Android installation u
 | --- | --- |
 | Firefox 140+ (desktop) | Published on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). |
 | Firefox for Android 142+ | Published on addons.mozilla.org. The popup is a bottom sheet and the in-field ankh uses finger-sized targets. Context menus are desktop-only because Firefox for Android does not expose the `contextMenus` API. |
-| Chromium desktop browsers | A Chromium build is available for desktop browsers that support extensions. It targets Chromium 121 or later. There is currently no Chrome Web Store or Edge Add-ons listing. |
+| Chromium desktop browsers | A Chromium build is available for desktop browsers that support extensions. Its manifest sets `minimum_chrome_version` 121. There is currently no Chrome Web Store or Edge Add-ons listing. |
 | Android browsers | The Chromium build also works on compatible Android browsers with extension support. See [Android installation](#install-on-android-browsers). |
 
 ## Privacy and security
@@ -102,9 +101,7 @@ Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…*
 
 Run `npm run build:chromium`, open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/chromium`. The script rewrites the manifest for Chromium (`background.service_worker`, `minimum_chrome_version` 121, no `browser_specific_settings`). It does not create a ZIP; archive the folder yourself if you need one.
 
-### Android Chromium installation
-
-Use the same `dist/chromium` folder. The tested steps live in [Install on Android browsers](#install-on-android-browsers) and still need confirmation.
+For Android browsers, see [Install on Android browsers](#install-on-android-browsers).
 
 ### Release
 
