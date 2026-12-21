@@ -12,6 +12,10 @@
   <a href="https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/"><img src="https://img.shields.io/badge/Firefox-add--on-c8102e" alt="Firefox add-on"></a>
 </p>
 
+<p align="center">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/"><strong>Install for Firefox</strong></a>
+</p>
+
 ## Screenshots
 
 | Popup: saved drafts | Settings: security |
@@ -43,7 +47,7 @@ Everything stays in your browser profile. There is no account, no sync, no analy
 - **Silenced sites** — stop recording a site from its popup or right-click menu.
 - **Optional PIN vault** — encrypt the vault with AES-256-GCM and a PBKDF2-SHA-256 key, with inactivity auto-lock.
 - **Import and export** — plain JSON backup of every draft.
-- **Retention controls** — drafts expire after 30 days by default; the period is configurable.
+- **Retention controls** — drafts expire after 30 days by default; the period is configurable. Pinned drafts are kept.
 
 ## Browser compatibility
 
