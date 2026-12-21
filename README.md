@@ -24,7 +24,7 @@
 
 ## What it does
 
-Lazarus records the text you type into form fields and keeps a local history of every draft, so a crash, a lost tab, or an accidental navigation does not cost you your words. It is a Manifest V3 revival of the classic Lazarus Form Recovery extension, not the original add-on.
+Lazarus records the text you type into form fields and keeps a local history of every draft, so a crash, a lost tab, or an accidental navigation does not cost you your words. It is an independent Manifest V3 revival of the classic Lazarus Form Recovery extension, not the original add-on.
 
 Everything stays in your browser profile. There is no account, cloud sync, analytics, or network requests, as currently implemented.
 
@@ -33,6 +33,19 @@ Everything stays in your browser profile. There is no account, cloud sync, analy
 **Firefox** — install from [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). Requires Firefox 140 or later, or Firefox for Android 142 or later.
 
 **Source code** — [github.com/swiss9/lazarus-revived](https://github.com/swiss9/lazarus-revived). To run it from source, see [Development](#development).
+
+### Install on Android browsers
+
+> **Placeholder — needs maintainer input.** The tested Android browser workflow is not recorded in this repository yet. Fill in the steps below from that test; do not publish guesses.
+
+Lazarus is not listed in any Chromium extension store, so Android installation uses the Chromium build from source. Only Android browsers that support extensions can load it.
+
+1. **Tested browser:** _to be confirmed_
+2. **Get the build:** run `npm run build:chromium` and use the `dist/chromium` folder (see [Development](#development)) — _how to transfer or package it for Android: to be confirmed_
+3. **Install or import it:** _to be confirmed_
+4. **Enable the extension:** _to be confirmed_
+5. **Open Lazarus:** _to be confirmed_ — the **Palette** button in the popup footer replaces the keyboard shortcut on Android
+6. **Known limitations:** _to be confirmed_ — `contextMenus` and `commands` are not available on every Android browser
 
 ## Features
 
@@ -55,8 +68,7 @@ Everything stays in your browser profile. There is no account, cloud sync, analy
 | --- | --- |
 | Firefox 140+ (desktop) | Published on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). |
 | Firefox for Android 142+ | Published on addons.mozilla.org. The popup is a bottom sheet and the in-field ankh uses finger-sized targets. Context menus are desktop-only because Firefox for Android does not expose the `contextMenus` API. |
-| Chromium-based browsers (Chrome, Edge) | A build is available for Chromium-based browsers that support extensions; it sets `minimum_chrome_version` 121. Load it unpacked as described in [Development](#development). There is currently no Chrome Web Store or Edge Add-ons listing. |
-| Other Android browsers | Compatibility depends on each browser's extension support and API compatibility. |
+| Chromium-based browsers (Chrome, Edge and compatible Android browsers) | A Chromium build is available for browsers that support extensions, including compatible Android browsers. It targets Chromium 121 or later. Compatibility depends on each browser's extension and API support. There is currently no Chrome Web Store or Edge Add-ons listing. |
 
 ## Privacy and security
 
@@ -81,11 +93,21 @@ npm run build:chromium    # unpacked Chromium build in dist/chromium/
 npm run clean             # remove dist/ and web-ext-artifacts/
 ```
 
-**Load the Firefox add-on manually** — open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select `manifest.json`. The temporary add-on is removed when Firefox closes; signed AMO builds persist normally.
+### Load the Firefox add-on manually
 
-**Load the Chromium desktop build** — run `npm run build:chromium`, open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/chromium`. The script rewrites the manifest for Chromium (`background.service_worker`, `minimum_chrome_version` 121, no `browser_specific_settings`). It does not create a ZIP; archive the folder yourself if you need one.
+Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select `manifest.json`. The temporary add-on is removed when Firefox closes; signed AMO builds persist normally.
 
-**Release** — update the version in `manifest.json` and `package.json`, then run `npm run build:all`. Upload the Firefox ZIP from `web-ext-artifacts/` to AMO, and the Chromium folder to your own distribution channel.
+### Load the Chromium desktop build
+
+Run `npm run build:chromium`, open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/chromium`. The script rewrites the manifest for Chromium (`background.service_worker`, `minimum_chrome_version` 121, no `browser_specific_settings`). It does not create a ZIP; archive the folder yourself if you need one.
+
+### Android Chromium installation
+
+Use the same `dist/chromium` folder. The tested steps live in [Install on Android browsers](#install-on-android-browsers) and still need confirmation.
+
+### Release
+
+Update the version in `manifest.json` and `package.json`, then run `npm run build:all`. Upload the Firefox ZIP from `web-ext-artifacts/` to AMO, and the Chromium folder to your own distribution channel.
 
 `npm run lint` checks the Firefox package only.
 
