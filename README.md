@@ -83,7 +83,7 @@ npm run clean             # remove dist/ and web-ext-artifacts/
 
 **Load the Firefox add-on manually** — open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select `manifest.json`. The temporary add-on is removed when Firefox closes; signed AMO builds persist normally.
 
-**Load the Chromium build** — run `npm run build:chromium`, open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/chromium`. The script rewrites the manifest for Chromium (`background.service_worker`, `minimum_chrome_version` 121, no `browser_specific_settings`). It does not create a ZIP; archive the folder yourself if you need one.
+**Load the Chromium desktop build** — run `npm run build:chromium`, open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/chromium`. The script rewrites the manifest for Chromium (`background.service_worker`, `minimum_chrome_version` 121, no `browser_specific_settings`). It does not create a ZIP; archive the folder yourself if you need one.
 
 **Release** — update the version in `manifest.json` and `package.json`, then run `npm run build:all`. Upload the Firefox ZIP from `web-ext-artifacts/` to AMO, and the Chromium folder to your own distribution channel.
 
@@ -91,7 +91,7 @@ npm run clean             # remove dist/ and web-ext-artifacts/
 
 ## Credits
 
-Thanks to the original **Lazarus Form Recovery** add-on and its authors. It rescued a lot of lost text before it was abandoned, and this project exists because of it. This restoration is a separate revival, not the original add-on and not a product of its original authors.
+Thanks to the original **Lazarus Form Recovery** add-on and its authors. It rescued a lot of lost text before it was abandoned, and this project exists because of it. This is an independent revival, not the original add-on.
 
 ## License
 
