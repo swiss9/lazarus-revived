@@ -20,7 +20,7 @@
 
 | Popup: saved drafts | Settings: security |
 | --- | --- |
-| <img src="assets/screenshots/popup.jpg" width="320" alt="Lazarus popup listing saved password and username drafts for a page, with restore, history, pin and delete actions"> | <img src="assets/screenshots/security.jpg" width="320" alt="Lazarus settings Security tab with change PIN, remove PIN and erase all drafts"> |
+| <img src="assets/screenshots/popup.png" width="320" alt="Lazarus popup listing saved password and username drafts for a page, with restore, history, pin and delete actions"> | <img src="assets/screenshots/security.png" width="320" alt="Lazarus settings Security tab with change PIN, remove PIN and erase all drafts"> |
 
 ## What it does
 
