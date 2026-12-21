@@ -20,13 +20,13 @@
 
 | Popup: saved drafts | Settings: security |
 | --- | --- |
-| <img src="assets/screenshots/popup.png" width="320" alt="Lazarus popup listing saved password and username drafts for a page, with restore, history, pin and delete actions"> | <img src="assets/screenshots/security.png" width="320" alt="Lazarus settings Security tab with change PIN, remove PIN and erase all drafts"> |
+| <img src="assets/screenshots/popup.png" width="320" alt="Saved form drafts with restore, history, pin and delete actions"> | <img src="assets/screenshots/security.png" width="320" alt="Lazarus settings Security tab with change PIN, remove PIN and erase all drafts"> |
 
 ## What it does
 
-Lazarus records the text you type into form fields and keeps a local history of every draft, so a crash, a lost tab, or an accidental navigation does not cost you your words. It is a Manifest V3 revival of the classic Lazarus Form Recovery extension for Firefox and Microsoft Edge, on desktop and Android.
+Lazarus records the text you type into form fields and keeps a local history of every draft, so a crash, a lost tab, or an accidental navigation does not cost you your words. It is a Manifest V3 revival of the classic Lazarus Form Recovery extension, not the original add-on.
 
-Everything stays in your browser profile. There is no account, no sync, no analytics, and no network request.
+Everything stays in your browser profile. There is no account, cloud sync, analytics, or network requests, as currently implemented.
 
 ## Installation
 
@@ -55,12 +55,12 @@ Everything stays in your browser profile. There is no account, no sync, no analy
 | --- | --- |
 | Firefox 140+ (desktop) | Published on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). |
 | Firefox for Android 142+ | Published on addons.mozilla.org. The popup is a bottom sheet and the in-field ankh uses finger-sized targets. Context menus are desktop-only because Firefox for Android does not expose the `contextMenus` API. |
-| Chrome / Edge 121+ (desktop) | Build from source and load the unpacked folder. Not published on any Chromium store. |
-| Edge for Android | Not available. Edge on Android installs extensions only from Edge Add-ons, and Lazarus has no listing there. |
+| Chromium-based browsers (Chrome, Edge) | A build is available for Chromium-based browsers that support extensions; it sets `minimum_chrome_version` 121. Load it unpacked as described in [Development](#development). There is currently no Chrome Web Store or Edge Add-ons listing. |
+| Other Android browsers | Compatibility depends on each browser's extension support and API compatibility. |
 
 ## Privacy and security
 
-- All data lives in `browser.storage.local`. Nothing is collected or transmitted, and the extension makes no network requests.
+- All data lives in `browser.storage.local`. There is no account, cloud sync, analytics, or network requests, as currently implemented.
 - The vault is **unencrypted by default**. Set a PIN in **Settings → Security** to encrypt drafts with AES-256-GCM; the key is derived with PBKDF2-SHA-256 (600,000 iterations) and kept for the session only.
 - The PIN cannot be recovered. Removing the PIN stores the vault as plain text again.
 - Export files are unencrypted JSON. Store them somewhere safe.
@@ -91,7 +91,7 @@ npm run clean             # remove dist/ and web-ext-artifacts/
 
 ## Credits
 
-Thanks to the original **Lazarus Form Recovery** add-on and its authors. It rescued a lot of lost text before it was abandoned, and this project exists because of it.
+Thanks to the original **Lazarus Form Recovery** add-on and its authors. It rescued a lot of lost text before it was abandoned, and this project exists because of it. This restoration is a separate revival, not the original add-on and not a product of its original authors.
 
 ## License
 
