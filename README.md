@@ -68,7 +68,8 @@ Lazarus is not listed in any Chromium extension store, so Android installation u
 | --- | --- |
 | Firefox 140+ (desktop) | Published on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). |
 | Firefox for Android 142+ | Published on addons.mozilla.org. The popup is a bottom sheet and the in-field ankh uses finger-sized targets. Context menus are desktop-only because Firefox for Android does not expose the `contextMenus` API. |
-| Chromium-based browsers (Chrome, Edge and compatible Android browsers) | A Chromium build is available for browsers that support extensions, including compatible Android browsers. It targets Chromium 121 or later. Compatibility depends on each browser's extension and API support. There is currently no Chrome Web Store or Edge Add-ons listing. |
+| Chromium desktop browsers | A Chromium build is available for desktop browsers that support extensions. It targets Chromium 121 or later. There is currently no Chrome Web Store or Edge Add-ons listing. |
+| Android browsers | The Chromium build also works on compatible Android browsers with extension support. See [Android installation](#install-on-android-browsers). |
 
 ## Privacy and security
 
