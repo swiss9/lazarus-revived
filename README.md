@@ -1,137 +1,93 @@
-# Lazarus: Form Recovery
+<p align="center">
+  <img src="icons/icon128.png" width="88" height="88" alt="Lazarus red ankh logo">
+</p>
 
-A modern Manifest V3 revival of the classic **Lazarus Form Recovery** extension for Firefox and
-Microsoft Edge, on desktop and Android. Lazarus records what you type into forms and keeps a local
-history of every draft, so a crash, a stray navigation, or a closed tab never costs you your words.
+<h1 align="center">Lazarus: Form Recovery</h1>
 
-| Browser | Desktop | Mobile |
-| --- | --- | --- |
-| Firefox | Yes (140+) | Yes (Firefox for Android 142+) |
-| Microsoft Edge | Yes (Chromium 120+) | Yes (Edge for Android 134+, from Edge Add-ons) |
+<p align="center">Saves what you type into forms and brings it back after a crash, a closed tab, or a stray navigation.</p>
 
-Firefox for iOS and Edge for iOS do not support browser extensions.
+<p align="center">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-GPL--3.0-c8102e" alt="License: GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/manifest-v3-c8102e" alt="Manifest V3">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/"><img src="https://img.shields.io/badge/Firefox-add--on-c8102e" alt="Firefox add-on"></a>
+</p>
 
-- **Add-on listing:** https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/
-- **Source code:** https://github.com/swiss9/lazarus-revived
+## Screenshots
 
-Everything stays on your device. There is no account, no sync service, no analytics, and no
-network request.
+| Popup: saved drafts | Settings: security |
+| --- | --- |
+| <img src="assets/screenshots/popup.jpg" width="320" alt="Lazarus popup listing saved password and username drafts for a page, with restore, history, pin and delete actions"> | <img src="assets/screenshots/security.jpg" width="320" alt="Lazarus settings Security tab with change PIN, remove PIN and erase all drafts"> |
+
+## What it does
+
+Lazarus records the text you type into form fields and keeps a local history of every draft, so a crash, a lost tab, or an accidental navigation does not cost you your words. It is a Manifest V3 revival of the classic Lazarus Form Recovery extension for Firefox and Microsoft Edge, on desktop and Android.
+
+Everything stays in your browser profile. There is no account, no sync, no analytics, and no network request.
+
+## Installation
+
+**Firefox** — install from [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). Requires Firefox 140 or later, or Firefox for Android 142 or later.
+
+**Source code** — [github.com/swiss9/lazarus-revived](https://github.com/swiss9/lazarus-revived). To run it from source, see [Development](#development).
 
 ## Features
 
-- **Automatic capture** — text, search, email, URL, tel, number and textarea fields are saved as
-  you type. Password, card, one-time-code and recovery-phrase fields are ignored unless you
-  explicitly enable password saving.
-- **Per-field history** — the last 10 versions of each field are kept, so you can go back further
-  than the most recent draft.
+- **Automatic capture** — text, search, email, URL, tel, number and textarea fields are saved as you type.
+- **Sensitive fields skipped** — password, card, one-time-code and recovery-phrase fields are ignored unless you enable password saving.
+- **Per-field history** — the last 10 versions of each field are kept, so you can go back further than the newest draft.
 - **Resurrect a page** — restore every saved field at once from the popup or the right-click menu.
 - **In-field ankh** — click the small ankh beside a field to see and restore its saved versions.
-- **Command palette** — `Ctrl+Shift+L` (`⌃⇧L` on macOS) opens a searchable list of drafts for the
-  current page. On Android, where there is no keyboard shortcut, use **Palette** in the popup footer.
-- **Filter and browse** — search the whole vault from the popup, with page/all scopes.
+- **Command palette** — `Ctrl+Shift+L` (`⌃⇧L` on macOS) opens a searchable list of drafts for the current page. On Android, use **Palette** in the popup footer.
+- **Filter and browse** — search the vault from the popup, with page/all scopes.
+- **Pin, set current, forget** — keep a draft at the top, promote an older version, or remove one.
 - **Silenced sites** — stop recording a site from its popup or right-click menu.
-- **Optional PIN vault** — encrypt the vault with AES-256-GCM, a PBKDF2-SHA-256 key (600,000
-  iterations) and an inactivity auto-lock. Changing the PIN rewraps only the data key, never the
-  stored drafts.
-- **Import / export** — plain JSON backup of every draft.
-- **Local only** — all data lives in `browser.storage.local`; nothing is transmitted.
+- **Optional PIN vault** — encrypt the vault with AES-256-GCM and a PBKDF2-SHA-256 key, with inactivity auto-lock.
+- **Import and export** — plain JSON backup of every draft.
+- **Retention controls** — drafts expire after 30 days by default; the period is configurable.
 
-## Install for development
+## Browser compatibility
 
-1. Clone this repository.
-2. Open Firefox and go to `about:debugging#/runtime/this-firefox`.
-3. Choose **Load Temporary Add-on…** and select `manifest.json`.
-
-Or use `web-ext`:
-
-```sh
-npm install
-npm start
-```
-
-The temporary add-on is removed when Firefox closes. Signed builds from AMO persist normally.
-
-### Firefox for Android
-
-The same build supports Firefox for Android 142 and later. Install it from the add-on's AMO page
-(**Add to Firefox**), or load it temporarily over USB with `web-ext run -t firefox-android`.
-The popup is a bottom sheet: it adapts to the phone width and height, and the in-field ankh and
-its history panel use finger-sized targets. Context-menu actions are desktop-only because Firefox
-for Android does not expose the `contextMenus` API.
-
-### Microsoft Edge (Chromium)
-
-Edge uses the same source with a Chromium manifest. Build the unpacked folder and ZIP with:
-
-```sh
-npm run build:chromium
-```
-
-Then open `edge://extensions`, enable **Developer mode**, choose **Load unpacked** and select
-`dist/chromium`. The store-ready archive is `dist/lazarus-chromium-6.0.0.zip`.
-
-Edge for Android 134 and later can run extensions, but only ones installed from **Edge Add-ons**
-(the mobile build does not load an unpacked folder or a local ZIP). Publish the Chromium ZIP in the
-Edge Add-ons Partner Center and request mobile availability for the listing. On Android Edge,
-`contextMenus` and `commands` are not exposed; the extension already guards both, and **Palette**
-in the popup footer replaces the keyboard shortcut. Settings fall back to opening `options.html`
-in a tab when the mobile build has no options UI.
-
-## Build for addons.mozilla.org (AMO)
-
-```sh
-npm install
-npm run release
-```
-
-`npm run release` writes two upload-ready archives to `dist/`:
-
-- `lazarus_form_recovery-6.0.0.zip` — Firefox/AMO, event page via `background.scripts`.
-- `lazarus-chromium-6.0.0.zip` — Chrome/Edge, service worker via `background.service_worker`.
-
-Both archives contain `manifest.json` at their root and only the runtime files (no `.git`, docs,
-`node_modules`, or build tooling). `npm run lint` checks the Firefox package only.
-
-`npm audit --omit=dev` is clean. The few advisories reported by a plain `npm audit` come from
-`web-ext`'s optional Android tooling and are development-only; none of it is shipped in the ZIP.
-
-To check the package without uploading:
-
-```sh
-npm run lint
-unzip -l dist/*.zip
-```
-
-## Permissions
-
-| Permission | Why it is needed |
+| Browser | Availability |
 | --- | --- |
-| `storage` | Store drafts, settings and the silenced-site list locally. |
-| `activeTab` | Let the popup and context menu act on the tab the user is currently viewing. |
-| `scripting` | Re-inject the content script into tabs that were already open when the extension was installed or updated, so restore works without reloading the page. |
-| `contextMenus` | Add “Resurrect this page” and “Silence / unsilence this site”. |
-| `idle` | Auto-lock an encrypted vault after the configured inactivity period. |
-| `<all_urls>` | The content script must detect and restore forms on any website. No page data is sent anywhere. |
-| `unlimitedStorage` | Chromium/Edge build only: Chrome caps `storage.local` at 10 MB, which a full vault can exceed. Firefox does not need it. |
+| Firefox 140+ (desktop) | Published on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/lazarus-form-recovery/). |
+| Firefox for Android 142+ | Published on addons.mozilla.org. The popup is a bottom sheet and the in-field ankh uses finger-sized targets. Context menus are desktop-only because Firefox for Android does not expose the `contextMenus` API. |
+| Chrome / Edge 121+ (desktop) | Build from source and load the unpacked folder. Not published on any Chromium store. |
+| Edge for Android | Not available. Edge on Android installs extensions only from Edge Add-ons, and Lazarus has no listing there. |
 
-## Privacy
+## Privacy and security
 
-See [PRIVACY.md](PRIVACY.md). Short version: everything is stored locally, nothing is collected,
-and the extension makes no network requests.
-
-## Data and security notes
-
-- The vault is **unencrypted by default**. Set a PIN in **Settings → Security** to encrypt drafts.
+- All data lives in `browser.storage.local`. Nothing is collected or transmitted, and the extension makes no network requests.
+- The vault is **unencrypted by default**. Set a PIN in **Settings → Security** to encrypt drafts with AES-256-GCM; the key is derived with PBKDF2-SHA-256 (600,000 iterations) and kept for the session only.
 - The PIN cannot be recovered. Removing the PIN stores the vault as plain text again.
 - Export files are unencrypted JSON. Store them somewhere safe.
 - Drafts are capped at 500 entries, 10 versions per field and 10,000 characters per version.
-- If the browser clears extension storage (for example, “Clear browsing data” with site data
-  selected), drafts are deleted with it.
+- If the browser clears extension storage (for example, “Clear browsing data” with site data selected), drafts are deleted with it.
+
+See [PRIVACY.md](PRIVACY.md) for the full policy.
+
+## Development
+
+```sh
+npm install
+npm start                 # run in Firefox with a temporary add-on
+npm run start:android     # run on Firefox for Android over USB
+npm run lint              # web-ext lint
+npm run build             # AMO-ready ZIP in web-ext-artifacts/
+npm run build:chromium    # unpacked Chromium build in dist/chromium/
+npm run clean             # remove dist/ and web-ext-artifacts/
+```
+
+**Load the Firefox add-on manually** — open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select `manifest.json`. The temporary add-on is removed when Firefox closes; signed AMO builds persist normally.
+
+**Load the Chromium build** — run `npm run build:chromium`, open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/chromium`. The script rewrites the manifest for Chromium (`background.service_worker`, `minimum_chrome_version` 121, no `browser_specific_settings`). It does not create a ZIP; archive the folder yourself if you need one.
+
+**Release** — update the version in `manifest.json` and `package.json`, then run `npm run build:all`. Upload the Firefox ZIP from `web-ext-artifacts/` to AMO, and the Chromium folder to your own distribution channel.
+
+`npm run lint` checks the Firefox package only.
 
 ## Credits
 
-Thanks to the original **Lazarus Form Recovery** add-on and its authors. It rescued a lot of lost
-text before it was abandoned, and this project exists because of it.
+Thanks to the original **Lazarus Form Recovery** add-on and its authors. It rescued a lot of lost text before it was abandoned, and this project exists because of it.
 
 ## License
 
